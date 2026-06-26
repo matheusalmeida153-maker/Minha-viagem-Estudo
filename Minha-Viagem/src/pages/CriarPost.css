@@ -1,0 +1,138 @@
+/* 1. Estilização do contêiner principal que envelopa toda a página */
+.postar-container {
+    min-height: 100vh; /* Garante que o fundo cubra no mínimo 100% da altura da tela */
+    width: 100%; /* Ocupa toda a largura da tela */
+    background-color: #0f172a; /* Cor de fundo azul-escuro fosco (estilo Slate do Tailwind) */
+    color: white; /* Define a cor padrão dos textos internos como branco */
+    font-family: system-ui, -apple-system, sans-serif; /* Usa fontes nativas do sistema para melhor desempenho */
+    padding-bottom: 30px; /* Cria um espaço interno na parte inferior para o conteúdo não colar na borda da tela */
+}
+
+/* 2. Caixa ou painel centralizado onde o formulário fica acomodado */
+.postar-content {
+    max-width: 650px; /* Define a largura máxima da caixa do formulário */
+    margin: 40px auto; /* Afasta 40px do topo e centraliza horizontalmente na tela (auto) */
+    padding: 30px; /* Espaçamento interno entre a borda da caixa e o formulário */
+    background-color: #1e293b; /* Tom de azul um pouco mais claro que o fundo para dar contraste (efeito de elevação) */
+    border-radius: 8px; /* Arredonda as quatro pontas da caixa */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); /* Sombra preta suave para dar efeito de profundidade 3D */
+}
+
+/* 3. Título principal do formulário */
+.postar-content h2 {
+    margin-bottom: 20px; /* Espaço entre o título e o início do formulário */
+    color: #38bdf8; /* Cor azul-celeste brilhante em destaque */
+    text-align: center; /* Centraliza o texto do título */
+}
+
+/* 4. Configuração estrutural do formulário */
+.postar-form {
+    display: flex; /* Ativa o modelo Flexbox */
+    flex-direction: column; /* Alinha os blocos de campos um abaixo do outro (em coluna) */
+    gap: 20px; /* Cria um espaçamento fixo de 20px entre cada bloco de campo */
+}
+
+/* 5. Linha que agrupa dois campos lado a lado (ex: Origem e Destino) */
+.form-row {
+    display: flex; /* Ativa o Flexbox para alinhar os elementos horizontalmente */
+    gap: 15px; /* Espaçamento de 15px entre os dois campos da mesma linha */
+}
+
+/* Garante que os campos dentro de uma linha dividam o espaço disponível de forma igual (50% para cada) */
+.form-row .form-group {
+    flex: 1; 
+}
+
+/* 6. Estrutura individual de cada campo (Texto de cima + Input de baixo) */
+.form-group {
+    display: flex; /* Ativa o Flexbox */
+    flex-direction: column; /* Coloca o <label> em cima e o <input> logo abaixo dele */
+    gap: 8px; /* Espaço de 8px entre o texto e a caixa de digitação */
+}
+
+/* Estilo do rótulo ou legenda de texto do campo */
+.form-group label {
+    font-size: 0.9rem; /* Tamanho de fonte levemente menor que o padrão */
+    color: #94a3b8; /* Cor cinza-azulado fosca para não competir visualmente com o input */
+}
+
+/* Estilização universal para caixas de input de texto e áreas de texto longas */
+.form-group input, .form-group textarea {
+    padding: 12px; /* Espaço confortável para digitar dentro do campo */
+    border-radius: 6px; /* Bordas sutilmente arredondadas */
+    border: 1px solid #334155; /* Borda fina e discreta */
+    background-color: #0f172a; /* Fundo interno do input igual ao fundo geral do site */
+    color: white; /* Cor da letra digitada pelo usuário */
+    font-size: 0.95rem; /* Ajuste sutil no tamanho da fonte digitada */
+}
+
+/* Customização específica para o campo de seleção de arquivos (Upload) */
+.form-group input[type="file"] {
+    padding: 8px; /* Espaçamento reduzido para encaixar melhor o botão nativo do sistema */
+    cursor: pointer; /* Transforma o cursor do mouse na "mãozinha" de clique */
+}
+
+/* Texto que indica a quantidade de mídias anexadas */
+.midias-count {
+    font-size: 0.85rem; /* Fonte pequena */
+    color: #38bdf8; /* Cor azul-celeste igual à do título */
+    font-weight: 500; /* Texto levemente em negrito */
+}
+
+/* Configurações específicas para a caixa de texto grande (Relato da viagem) */
+.form-group textarea {
+    height: 100px; /* Altura inicial fixa da caixa */
+    resize: vertical; /* Permite que o usuário estique a caixa apenas para baixo, impedindo que ela quebre o layout para os lados */
+}
+
+/* 7. Botão principal de envio (Publicar) */
+.btn-postar {
+    background-color: #38bdf8; /* Cor de fundo azul-celeste viva */
+    color: #0f172a; /* Cor do texto interna escura para garantir a leitura sobre o fundo claro */
+    border: none; /* Remove bordas padrão do HTML */
+    padding: 14px; /* Botão alto e fácil de clicar */
+    font-size: 1rem; 
+    font-weight: 700; /* Texto em negrito bem marcado */
+    border-radius: 6px; /* Bordas arredondadas */
+    cursor: pointer; /* Cursor de "mãozinha" ao passar o mouse */
+    transition: background 0.2s; /* Efeito de transição suave de 0.2 segundos ao mudar de cor */
+    margin-top: 10px; /* Distância extra do campo anterior */
+}
+
+/* Efeito visual ao passar o mouse por cima do botão de publicar */
+.btn-postar:hover {
+    background-color: #7dd3fc; /* Clarea o tom de azul, indicando interatividade */
+}
+
+/* 8. Galeria dinâmica de pré-visualização das fotos/vídeos anexados */
+.preview-galeria {
+    display: flex; /* Alinha as miniaturas de fotos lado a lado */
+    gap: 10px; /* Espaço de 10px entre cada foto da prévia */
+    flex-wrap: wrap; /* Se faltar espaço horizontal na tela, joga as fotos restantes para a linha de baixo */
+    margin-top: 10px; /* Afasta da caixa de upload */
+}
+
+/* O quadrado moldura de cada foto/vídeo da galeria */
+.preview-item {
+    width: 100px; /* Largura fixa do quadrado */
+    height: 100px; /* Altura fixa do quadrado */
+    border-radius: 6px; /* Bordas arredondadas na foto */
+    overflow: hidden; /* Corta e esconde qualquer pedaço da imagem que passe do tamanho de 100x100 */
+    border: 1px solid #334155; 
+    background-color: #0f172a; 
+}
+
+/* Ajuste da imagem/vídeo dentro da moldura */
+.preview-media {
+    width: 100%; /* Preenche toda a largura da moldura */
+    height: 100%; /* Preenche toda a altura da moldura */
+    object-fit: cover; /* Recorta e ajusta a foto proporcionalmente para preencher o quadrado sem distorcer ou esticar */
+}
+
+/* 9. RESPONSIVIDADE (Media Query): Regras aplicadas apenas em telas menores que 600px (Celulares) */
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column; /* Transforma as linhas duplas (Origem e Destino) em colunas simples (um sobre o outro) */
+        gap: 20px; /* Aumenta o espaçamento para não embolar no celular */
+    }
+}

@@ -1,0 +1,262 @@
+.home-container {
+    min-height: 100vh;
+    width: 100%;
+    background-color: #0f172a;
+    color: white;
+    font-family: system-ui, -apple-system, sans-serif;
+    padding-bottom: 40px;
+}
+
+.feed-content {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.feed-content h2 {
+    text-align: center;
+    margin: 20px 0;
+    color: #38bdf8;
+}
+
+.no-posts-box {
+    text-align: center;
+    margin-top: 60px;
+    padding: 40px;
+    background-color: #1e293b;
+    border-radius: 8px;
+    border: 1px dashed #334155;
+}
+
+.no-posts {
+    color: #94a3b8;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.no-posts-sub {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.post-card {
+    position: relative; /* Base de posicionamento para as ações flutuantes */
+    background-color: #1e293b;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.post-header {
+    padding: 15px 85px 15px 15px; /* Espaço aumentado à direita para não bater nos botões */
+    border-bottom: 1px solid #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.post-author {
+    font-weight: 700;
+    color: #38bdf8;
+}
+
+.post-route {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #0f172a;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.route-arrow {
+    color: #64748b;
+}
+
+/* Área dos botões flutuantes de Ação (Editar e Excluir) */
+.post-actions-container {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.btn-acao {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #111827;
+    border: 1px solid #374151;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-acao:hover {
+    transform: scale(1.08);
+}
+
+.btn-excluir:hover {
+    background-color: #ef4444;
+    border-color: #f87171;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+
+.btn-editar:hover {
+    background-color: #38bdf8;
+    border-color: #7dd3fc;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+/* Inputs de edição da rota (Header) */
+.post-route-edit {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.post-route-edit input {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    max-width: 120px;
+}
+
+/* Caixa estrutural do formulário de edição do Relato */
+.post-caption-edit-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.input-legenda-edit {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    min-height: 80px;
+    resize: vertical;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.edit-box-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.btn-salvar-edit {
+    background-color: #38bdf8;
+    color: #0f172a;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-cancelar-edit {
+    background-color: #475569;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-salvar-edit:hover { background-color: #7dd3fc; }
+.btn-cancelar-edit:hover { background-color: #64748b; }
+
+.post-details-badge {
+    background-color: #0f172a;
+    margin: 10px 15px 0 15px;
+    padding: 10px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-around;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+}
+
+.post-media-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 10px;
+    background-color: #0b0f19;
+}
+
+.post-media-item {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    display: block;
+}
+
+.post-body {
+    padding: 15px;
+}
+
+.post-caption {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.post-comments-section {
+    border-top: 1px solid #334155;
+    padding-top: 10px;
+    margin-bottom: 15px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.comment-item {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #cbd5e1;
+}
+
+.comment-form {
+    display: flex;
+    gap: 10px;
+}
+
+.comment-form input {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background-color: #0f172a;
+    color: white;
+}
+
+.comment-form button {
+    background-color: #38bdf8;
+    color: #0f172a;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
