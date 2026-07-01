@@ -1,185 +1,214 @@
+/* 1. CONTAINER PRINCIPAL DO PAINEL */
 .dashboard-container {
-    min-height: 100vh;
-    width: 100%;
-    background-color: #0f172a;
-    color: white;
-    font-family: system-ui, -apple-system, sans-serif;
-    padding-bottom: 50px;
+    min-height: 100vh;          /* Garante que o fundo escuro cubra pelo menos toda a altura da tela */
+    width: 100%;                /* Ocupa a largura total da janela do navegador */
+    background-color: #0f172a;  /* Cor de fundo idêntica à Navbar (Slate 900 do Tailwind) */
+    color: white;               /* Define a cor padrão de todos os textos internos como branco */
+    font-family: system-ui, -apple-system, sans-serif; /* Conjunto de fontes padrão do sistema operacional */
+    padding-bottom: 50px;       /* Cria um respiro na parte inferior para que o conteúdo não cole no fim da tela */
 }
 
+/* 2. ÁREA CENTRALIZADA DO CONTEÚDO */
 .dashboard-content {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 20px;
+    max-width: 900px;           /* Limita a largura máxima do conteúdo para não esticar demais em monitores grandes */
+    margin: 0 auto;             /* Centraliza o bloco na horizontal */
+    padding: 20px;              /* Afasta o conteúdo das bordas da tela em monitores menores ou celulares */
 }
 
+/* Título principal do painel */
 .dashboard-content h2 {
-    color: #38bdf8;
-    margin: 20px 0 30px 0;
-    text-align: center;
+    color: #38bdf8;             /* Define a cor do título como azul celeste vivo (Sky 400) */
+    margin: 20px 0 30px 0;      /* Define as margens: 20px acima, 0 nas laterais e 30px de espaço abaixo */
+    text-align: center;         /* Alinha o título no centro da tela */
 }
 
+/* Mensagens de aviso e carregamento */
 .dash-loading {
-    text-align: center;
-    color: #94a3b8;
-    margin-top: 100px;
-    font-size: 1.2rem;
+    text-align: center;         /* Centraliza o texto */
+    color: #94a3b8;             /* Cor de texto cinza discreta (Slate 400) */
+    margin-top: 100px;          /* Empurra a mensagem para baixo para dar destaque no centro */
+    font-size: 1.2rem;          /* Aumenta levemente a espessura da letra */
 }
 
-/* Grid de Cards informativos superiores */
+/* 3. GRID DOS CARDS SUPERIORES */
 .dashboard-cards-grid {
-    display: grid;
+    display: grid;              /* Ativa o sistema Grid para gerenciar caixas em colunas e linhas */
+    /* Cria colunas automáticas: cada card deve ter no mínimo 250px. Se couber mais um de 250px na tela, 
+       ele cria outra coluna ao lado; se não couber, joga para a linha de baixo (auto-fit) */
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-    margin-bottom: 40px;
+    gap: 20px;                  /* Distância de 20px entre cada card informático */
+    margin-bottom: 40px;        /* Espaço de 40px abaixo de todo o bloco de cards */
 }
 
+/* Estilo individual de cada Card */
 .dash-card {
-    background-color: #1e293b;
-    border-radius: 8px;
-    padding: 24px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-    border: 1px solid #334155;
-    text-align: center;
+    background-color: #1e293b;  /* Tom de azul um pouco mais claro que o fundo geral (Slate 800) */
+    border-radius: 8px;         /* Cantos levemente arredondados */
+    padding: 24px;              /* Espaçamento interno generoso para afastar os textos da borda do card */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2); /* Cria uma sombra preta suave com 20% de opacidade */
+    border: 1px solid #334155;  /* Borda fina num tom cinza-azulado para dar sensação de profundidade */
+    text-align: center;         /* Centraliza os textos dentro do card */
 }
 
+/* Título interno do card */
 .dash-card h3 {
-    font-size: 1rem;
-    color: #94a3b8;
-    margin-bottom: 12px;
+    font-size: 1rem;            /* Tamanho de fonte padrão discreto */
+    color: #94a3b8;             /* Cor cinza sutil */
+    margin-bottom: 12px;        /* Espaço de 12px entre o título e o número abaixo dele */
 }
 
+/* Os grandes números de dados em destaque nos cards */
 .dash-card-number {
-    font-size: 2rem;
-    font-weight: 800;
-    margin-bottom: 6px;
+    font-size: 2rem;            /* Letras bem grandes para destacar o dado estatístico */
+    font-weight: 800;           /* Peso de fonte extra-negrito */
+    margin-bottom: 6px;         /* Espaço de 6px até o rodapé do card */
 }
 
+/* Legenda pequena do rodapé dos cards */
 .dash-card span {
-    font-size: 0.85rem;
-    color: #64748b;
+    font-size: 0.85rem;         /* Fonte pequena */
+    color: #64748b;             /* Cinza ainda mais apagado para hierarquia visual */
 }
 
-.text-sky { color: #38bdf8; }
-.text-green { color: #4ade80; }
+/* Classes utilitárias aplicadas via React para colorir números específicos */
+.text-sky { color: #38bdf8; }   /* Aplica a cor azul celeste */
+.text-green { color: #4ade80; } /* Aplica a cor verde vivo */
 
-/* Estrutura inferior de layouts lado a lado */
+
+/* 4. SEÇÃO DE RANKINGS E GRÁFICOS (LADO A LADO) */
 .dashboard-charts-sections {
-    display: grid;
+    display: grid;              /* Ativa o Grid */
+    /* Cria duas colunas idênticas lado a lado desde que a tela tenha espaço para blocos de no mínimo 400px */
     grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: 20px;
+    gap: 20px;                  /* Espaço de 20px separando as duas caixas grandes */
 }
 
+/* Regra de responsividade: Se o celular tiver menos de 500px de largura, força a virar 1 única coluna */
 @media (max-width: 500px) {
     .dashboard-charts-sections { grid-template-columns: 1fr; }
 }
 
+/* Caixa principal que engloba o Gráfico ou o Ranking */
 .chart-box {
-    background-color: #1e293b;
+    background-color: #1e293b;  /* Mesma cor de fundo dos cards superiores */
     border-radius: 8px;
     padding: 24px;
     border: 1px solid #334155;
     box-shadow: 0 4px 6px rgba(0,0,0,0.2);
 }
 
+/* Título de cada caixa de dados */
 .chart-box h3 {
     font-size: 1.1rem;
     color: #38bdf8;
     margin-bottom: 20px;
-    border-bottom: 1px solid #334155;
-    padding-bottom: 10px;
+    border-bottom: 1px solid #334155; /* Cria uma linha divisória discreta abaixo do título */
+    padding-bottom: 10px;       /* Afasta a linha do texto do título em 10px */
 }
 
-/* Gráfico de Barras Horizontais com CSS puro */
+
+/* 5. GRÁFICO DE BARRAS HORIZONTAIS COM CSS PURO */
 .bar-chart-container {
     display: flex;
-    flex-direction: column;
-    gap: 16px;
+    flex-direction: column;     /* Alinha as linhas do gráfico uma embaixo da outra */
+    gap: 16px;                  /* Distância de 16px entre os blocos de destinos */
 }
 
+/* Cada linha do gráfico (Engloba o nome do local + a barra) */
 .chart-row {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
+    flex-direction: column;     /* Coloca o nome do destino ACIMA da barra */
+    gap: 6px;                   /* Distância de 6px entre o nome e a barra */
 }
 
+/* Nome da cidade no gráfico */
 .chart-label {
     font-size: 0.9rem;
-    color: #cbd5e1;
+    color: #cbd5e1;             /* Cinza claro quase branco para boa leitura */
     font-weight: 500;
 }
 
+/* O trilho cinza-escuro por onde a barra corre */
 .chart-bar-wrapper {
-    background-color: #0f172a;
-    border-radius: 4px;
-    width: 100%;
-    overflow: hidden;
+    background-color: #0f172a;  /* Cor bem escura para dar contraste com a barra que vai preenchê-lo */
+    border-radius: 4px;         /* Cantos levemente arredondados */
+    width: 100%;                /* Ocupa a largura máxima disponível da caixa */
+    overflow: hidden;           /* Garante que se a barra passar do limite por erro, ela seja cortada */
 }
 
+/* A barra colorida que preenche o gráfico (A largura '%' é injetada dinamicamente pelo React) */
 .chart-bar {
+    /* Efeito de degradê moderno que começa em azul escuro e termina em azul claro na ponta direita */
     background: linear-gradient(90deg, #0284c7, #38bdf8);
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-right: 10px;
+    height: 24px;               /* Grossura da barra horizontal */
+    display: flex;              /* Ativa flexbox interno */
+    align-items: center;        /* Centraliza o número de visitas verticalmente dentro da barra */
+    justify-content: flex-end;  /* Empurra o número para a extremidade direita da barra */
+    padding-right: 10px;        /* Afasta o número 10px da borda da barra para não colar */
     border-radius: 4px;
-    min-width: 25px;
-    transition: width 0.6s ease-in-out;
+    min-width: 25px;            /* Largura mínima para que o número não suma caso o valor seja muito próximo a zero */
+    transition: width 0.6s ease-in-out; /* Cria uma animação suave de carregamento ao abrir a página */
 }
 
+/* O número escrito dentro da barra */
 .chart-bar-value {
     font-size: 0.8rem;
     font-weight: bold;
-    color: #0f172a;
+    color: #0f172a;             /* Texto azul escuro para dar contraste em cima do fundo azul claro */
 }
 
-/* Lista de Rankings de Origem */
+
+/* 6. LISTA DE RANKINGS DE CIDADES DE ORIGEM */
 .origens-ranking-list {
-    list-style: none;
-    padding: 0;
+    list-style: none;           /* Remove os pontinhos padrão de listas HTML <ul> */
+    padding: 0;                 /* Remove o recuo padrão esquerdo */
     display: flex;
-    flex-direction: column;
-    gap: 12px;
+    flex-direction: column;     /* Empilha as linhas uma embaixo da outra */
+    gap: 12px;                  /* Espaço de 12px entre os itens do ranking */
 }
 
+/* Cada linha da lista de origens */
 .origem-list-item {
-    display: flex;
-    align-items: center;
-    background-color: #0f172a;
-    padding: 10px 14px;
+    display: flex;              /* Coloca a medalha, o nome e o contador lado a lado na mesma linha */
+    align-items: center;        /* Alinha todos verticalmente no centro da linha */
+    background-color: #0f172a;  /* Fundo azul profundo */
+    padding: 10px 14px;         /* Espaçamento interno da linha */
     border-radius: 6px;
-    border: 1px solid #233146;
+    border: 1px solid #233146;  /* Borda sutil */
 }
 
+/* O círculo com o número da posição (Ex: 1, 2, 3...) */
 .origem-rank-badge {
-    background-color: #38bdf8;
-    color: #0f172a;
+    background-color: #38bdf8;  /* Fundo azul celeste */
+    color: #0f172a;             /* Número em tom escuro */
     font-weight: bold;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
+    width: 24px;                /* Largura fixa da bolinha */
+    height: 24px;               /* Altura fixa idêntica para manter o círculo perfeito */
+    border-radius: 50%;         /* Transforma o quadrado em um círculo perfeito */
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: center;        /* Centraliza o número na vertical */
+    justify-content: center;    /* Centraliza o número na horizontal */
     font-size: 0.85rem;
-    margin-right: 12px;
+    margin-right: 12px;         /* Espaço de 12px entre o círculo e o nome da cidade */
 }
 
+/* Nome da cidade de origem */
 .origem-name {
-    flex: 1;
+    flex: 1;                    /* Faz o nome ocupar todo o espaço restante, empurrando o contador para o canto direito */
     font-size: 0.95rem;
     color: #e2e8f0;
 }
 
+/* Pequena tag indicando a contagem de viajantes na ponta direita */
 .origem-count {
     font-size: 0.85rem;
     color: #94a3b8;
-    background-color: #1e293b;
-    padding: 2px 8px;
-    border-radius: 4px;
+    background-color: #1e293b;  /* Fundo cinza para destacar da linha */
+    padding: 2px 8px;           /* Espaçamento interno menor para parecer uma etiqueta */
+    border-radius: 4px;         /* Cantos levemente suavizados */
 }
 
+/* Texto de "Nenhum dado disponível" */
 .no-data-msg {
     color: #64748b;
     font-size: 0.9rem;

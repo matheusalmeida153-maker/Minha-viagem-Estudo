@@ -1,38 +1,44 @@
-// 1. Importa o componente Link do react-router-dom. 
-// O Link altera a URL do navegador e renderiza a nova tela instantaneamente SEM recarregar a página inteira.
-import { Link } from "react-router-dom"
+// 1. IMPORTAÇÕES
+// Importa o componente 'Link' do React Router. 
+// Ele substitui o <a> do HTML para navegar entre páginas sem recarregar o navegador.
+import { Link } from "react-router-dom";
 
-// 2. Importa o arquivo de estilos CSS exclusivo para esta barra de navegação.
-import './Navbar.css'
+// Importa o arquivo CSS responsável pela estilização visual deste componente.
+import './Navbar.css';
 
+// 2. DEFINIÇÃO DO COMPONENTE
+// Declara a função do componente funcional chamado 'Navbar'.
 function Navbar() {
   return (
-    // 3. Tag semântica <nav> que indica para os navegadores e leitores de tela que este bloco é um menu de navegação.
-    // O 'className' aplica os estilos definidos para a classe (.navbar) lá no arquivo CSS.
+    // Tag estrutural do HTML5 para barras de navegação, com classe para estilização.
     <nav className="navbar">
       
-      {/* 4. Bloco que envolve a identidade visual ou logo do site. */}
+      {/* SEÇÃO DO LOGO */}
       <div className="navbar-logo">
-        {/* Ao clicar em 'MY TRAVEL', o usuário é redirecionado para a página inicial (raiz: "/") */}
-        <Link to="/">MY TRAVEL</Link>
+        {/* 'to="/"' faz com que clicar no logo leve o usuário de volta para a página inicial */}
+        <Link to="/">
+          {/* Imagem do logo (buscada na pasta public) e o texto da marca */}
+          <img src="/iconmytravel.png" alt="Logo My Travel" className="logo-img" />
+          MY TRAVEL
+        </Link>
       </div>
-      
-      {/* 5. Bloco contêiner que agrupa todos os links principais de navegação. */}
+
+      {/* SEÇÃO DOS LINKS DE NAVEGAÇÃO */}
       <div className="navbar-links">
-        {/* Link que direciona para a página inicial, que neste projeto é o 'Feed' de viagens */}
+        {/* Link para a página de Feed (Home) */}
         <Link to="/" className="nav-item">Feed</Link>
         
-        {/* Link que direciona para a página de painel de controle ou estatísticas ('/dashboard') */}
+        {/* Link para a página de painel de controle (Dashboard) */}
         <Link to="/dashboard" className="nav-item">Dashboard</Link>
         
-        {/* Link que direciona para o formulário de criação de conteúdo ('/postar').
-            Note que ele ganha uma classe extra 'btn-login', provavelmente para estilizado como um botão em destaque. */}
+        {/* Link para criar uma publicação. A classe 'btn-login' indica que ele será estilizado como botão */}
         <Link to="/postar" className="nav-item btn-login">Nova Postagem</Link>
       </div>
-      
+
     </nav>
-  )
+  );
 }
 
-// 6. Exporta o componente para que ele possa ser importado e exibido no layout principal do seu aplicativo (geralmente no App.jsx).
-export default Navbar
+// 3. EXPORTAÇÃO
+// Exporta o componente para que ele possa ser usado no arquivo principal (geralmente App.jsx).
+export default Navbar;

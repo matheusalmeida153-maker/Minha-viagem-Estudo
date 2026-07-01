@@ -1,262 +1,305 @@
+/* 1. CONTAINER PRINCIPAL DO FEED */
 .home-container {
-    min-height: 100vh;
-    width: 100%;
-    background-color: #0f172a;
-    color: white;
-    font-family: system-ui, -apple-system, sans-serif;
-    padding-bottom: 40px;
+    min-height: 100vh;              /* Garante que o fundo escuro cubra toda a altura da tela do monitor */
+    width: 100%;                    /* Faz o fundo ocupar toda a largura lateral da janela */
+    background-color: #0f172a;      /* Define a cor de fundo como azul-escuro profundo (Slate 900) */
+    color: white;                   /* Configura todos os textos padrões da página para a cor branca */
+    font-family: system-ui, -apple-system, sans-serif; /* Aplica a fonte padrão do sistema do usuário */
+    padding-bottom: 40px;           /* Dá um espaço embaixo para o feed não grudar no fim da tela */
 }
 
+/* 2. ÁREA CENTRALIZADA DO CONTEÚDO */
 .feed-content {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 20px;
+    max-width: 600px;               /* Limita a largura do feed para ficar no tamanho ideal de uma rede social */
+    margin: 0 auto;                 /* Centraliza a coluna do feed horizontalmente no meio do site */
+    padding: 20px;                  /* Margem de segurança interna nas laterais para telas de celulares */
 }
 
+/* Título principal do feed */
 .feed-content h2 {
-    text-align: center;
-    margin: 20px 0;
-    color: #38bdf8;
+    text-align: center;             /* Centraliza o texto do título na horizontal */
+    margin: 20px 0;                 /* Dá um espaçamento de 20px acima e abaixo do título */
+    color: #38bdf8;                 /* Pinta o título com uma cor azul-celeste viva (Sky 400) */
 }
 
+/* 3. CAIXA DE ALERTA PARA FEED VAZIO */
 .no-posts-box {
-    text-align: center;
-    margin-top: 60px;
-    padding: 40px;
-    background-color: #1e293b;
-    border-radius: 8px;
-    border: 1px dashed #334155;
+    text-align: center;             /* Centraliza todas as linhas de texto dentro deste bloco */
+    margin-top: 60px;               /* Afasta a caixa para baixo do título principal */
+    padding: 40px;                  /* Dá um espaçamento interno generoso para encorpar o tamanho da caixa */
+    background-color: #1e293b;      /* Define o fundo como um tom de azul cinzento um pouco mais claro */
+    border-radius: 8px;             /* Deixa os cantos da caixa sutilmente arredondados */
+    border: 1px dashed #334155;     /* Cria uma borda tracejada estilizada para dar efeito de "área vazia" */
 }
 
+/* Mensagem principal de feed vazio */
 .no-posts {
-    color: #94a3b8;
-    font-size: 1.1rem;
-    font-weight: 600;
+    color: #94a3b8;                 /* Texto em tom cinza claro sutil */
+    font-size: 1.1rem;              /* Aumenta levemente o tamanho da letra */
+    font-weight: 600;               /* Deixa o texto com negrito médio */
 }
 
+/* Submensagem de feed vazio */
 .no-posts-sub {
-    color: #64748b;
-    font-size: 0.9rem;
-    margin-top: 5px;
+    color: #64748b;                 /* Texto em cinza mais escuro e apagado para dar menos destaque */
+    font-size: 0.9rem;              /* Diminui o tamanho da letra */
+    margin-top: 5px;                /* Dá 5px de espaço em relação à mensagem de cima */
 }
 
+/* 4. CARTÃO DE POSTAGEM INDIVIDUAL */
 .post-card {
-    position: relative; /* Base de posicionamento para as ações flutuantes */
-    background-color: #1e293b;
-    border-radius: 8px;
-    margin-bottom: 30px;
-    overflow: hidden;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    position: relative;             /* CRUCIAL: Cria o ponto de referência para os botões absolutos flutuarem dentro do card */
+    background-color: #1e293b;      /* Cor de fundo do cartão de viagem (Slate 800) */
+    border-radius: 8px;             /* Arredonda os cantos do cartão */
+    margin-bottom: 30px;            /* Dá 30px de espaço de separação entre uma postagem e outra */
+    overflow: hidden;               /* Corta as mídias no molde arredondado do card, impedindo que vazem nas bordas */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2); /* Cria uma sombra preta suave abaixo para dar sensação de profundidade */
 }
 
+/* Cabeçalho do cartão (Autor e Rota) */
 .post-header {
-    padding: 15px 85px 15px 15px; /* Espaço aumentado à direita para não bater nos botões */
-    border-bottom: 1px solid #334155;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
+    padding: 15px 85px 15px 15px;   /* Deixa 85px livres na direita para o texto não colidir com as ações flutuantes */
+    border-bottom: 1px solid #334155; /* Cria uma linha divisória fina cinza abaixo do cabeçalho */
+    display: flex;                  /* Alinha o nome do autor e a rota lado a lado */
+    justify-content: space-between; /* Empurra o autor para a esquerda e a rota para a direita */
+    align-items: center;            /* Alinha os dois verticalmente bem no centro */
+    flex-wrap: wrap;                /* Se a tela do celular for estreita, joga a rota para baixo sem quebrar a tela */
+    gap: 10px;                      /* Distância mínima se o autor e a rota quebrarem de linha */
 }
 
+/* Texto do nome do autor */
 .post-author {
-    font-weight: 700;
-    color: #38bdf8;
+    font-weight: 700;               /* Aplica um negrito forte no nome do usuário */
+    color: #38bdf8;                 /* Destaca o nome com a cor azul-celeste */
 }
 
+/* Pílula da Rota (Origem ➔ Destino) */
 .post-route {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background-color: #0f172a;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 0.85rem;
+    display: flex;                  /* Alinha os emojis de avião, setas e textos em linha reta */
+    align-items: center;            /* Alinha todos verticalmente no centro */
+    gap: 8px;                       /* Dá um espaço de 8px entre os elementos da rota */
+    background-color: #0f172a;      /* Fundo azul-escuro profundo para contrastar com o card */
+    padding: 4px 10px;              /* Espaçamento interno para inflar a caixinha */
+    border-radius: 20px;            /* Arredonda as laterais transformando a caixinha em formato de pílula */
+    font-size: 0.85rem;             /* Deixa as letras menores e discretas */
 }
 
+/* Seta divisória da rota */
 .route-arrow {
-    color: #64748b;
+    color: #64748b;                 /* Pinta a seta de cinza neutro para não chamar mais atenção que as cidades */
 }
 
-/* Área dos botões flutuantes de Ação (Editar e Excluir) */
+/* 5. ÁREA DOS BOTÕES FLUTUANTES (EDITAR E EXCLUIR) */
 .post-actions-container {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    display: flex;
-    gap: 8px;
-    z-index: 10;
+    position: absolute;             /* Fixa o bloco de botões no topo do card, ignorando o fluxo comum do layout */
+    top: 12px;                      /* Fixa a 12px de distância da borda superior */
+    right: 12px;                    /* Fixa a 12px de distância da borda direita */
+    display: flex;                  /* Coloca os botões de ação um do lado do outro */
+    gap: 8px;                       /* Cria um espaço de 8px entre o lápis e a lixeira */
+    z-index: 10;                    /* Garante que fiquem acima de qualquer outra imagem ou texto do card */
 }
 
+/* Estilo base circular para os botões de ação */
 .btn-acao {
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #111827;
-    border: 1px solid #374151;
-    border-radius: 50%;
-    cursor: pointer;
+    width: 32px;                    /* Fixa a largura em 32 pixels */
+    height: 32px;                   /* Fixa a altura idêntica para formar um quadrado perfeito */
+    display: flex;                  /* Ativa o flexbox interno */
+    align-items: center;            /* Centraliza o emoji verticalmente dentro do círculo */
+    justify-content: center;        /* Centraliza o emoji horizontalmente dentro do círculo */
+    background-color: #111827;      /* Cor de fundo cinza bem escura, quase preta */
+    border: 1px solid #374151;      /* Cria uma borda fina escura */
+    border-radius: 50%;             /* Arredonda os cantos em 50% para transformar o quadrado em círculo */
+    cursor: pointer;                /* Transforma a seta do mouse na mãozinha de clique */
     font-size: 0.85rem;
-    transition: all 0.2s ease-in-out;
+    transition: all 0.2s ease-in-out; /* Faz qualquer efeito visual (hover) acontecer de forma suave em 0.2s */
 }
 
+/* Efeito comum de hover */
 .btn-acao:hover {
-    transform: scale(1.08);
+    transform: scale(1.08);         /* Faz o botão crescer 8% de tamanho ao passar o mouse */
 }
 
+/* Efeito de hover exclusivo da lixeira (Excluir) */
 .btn-excluir:hover {
-    background-color: #ef4444;
-    border-color: #f87171;
-    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+    background-color: #ef4444;      /* Fundo muda para vermelho vivo */
+    border-color: #f87171;          /* Borda muda para um tom vermelho claro */
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3); /* Cria uma aura neon vermelha brilhante ao redor */
 }
 
+/* Efeito de hover exclusivo do lápis (Editar) */
 .btn-editar:hover {
-    background-color: #38bdf8;
-    border-color: #7dd3fc;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+    background-color: #38bdf8;      /* Fundo muda para azul-celeste */
+    border-color: #7dd3fc;          /* Borda muda para azul claro */
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3); /* Cria uma aura neon azul brilhante ao redor */
 }
 
-/* Inputs de edição da rota (Header) */
+/* 6. INPUTS DO MODO DE EDIÇÃO DO CABEÇALHO */
 .post-route-edit {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    display: flex;                  /* Organiza as caixas de texto modificáveis lado a lado */
+    align-items: center;            /* Alinha os inputs no centro vertical */
+    gap: 6px;                       /* Distância de 6px entre os inputs */
 }
 
+/* Estilo individual de cada caixa de texto de edição de rota */
 .post-route-edit input {
-    background-color: #0f172a;
-    border: 1px solid #334155;
-    color: white;
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 0.85rem;
-    max-width: 120px;
+    background-color: #0f172a;      /* Fundo escuro igual ao do site */
+    border: 1px solid #334155;      /* Borda sutil cinza */
+    color: white;                   /* Cor do texto digitado */
+    padding: 4px 8px;               /* Espaçamento interno para desgrudar o texto digitado da borda */
+    border-radius: 4px;             /* Cantos levemente arredondados */
+    font-size: 0.85rem;             /* Letra compacta */
+    max-width: 120px;               /* Limita a largura para os inputs não estourarem o layout do card */
 }
 
-/* Caixa estrutural do formulário de edição do Relato */
+/* 7. MODO DE EDIÇÃO DO CORPO (TEXTAREA E CONTROLES) */
 .post-caption-edit-box {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 15px;
+    flex-direction: column;         /* Coloca a grande caixa de texto acima dos botões de confirmar */
+    gap: 10px;                      /* Espaço de 10px separando a caixa dos botões */
+    margin-bottom: 15px;            /* Espaço de 15px abaixo de todo o bloco de edição */
 }
 
+/* O campo de texto grande para alterar a legenda */
 .input-legenda-edit {
-    background-color: #0f172a;
-    border: 1px solid #334155;
-    color: white;
-    padding: 10px;
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    min-height: 80px;
-    resize: vertical;
-    width: 100%;
-    box-sizing: border-box;
+    background-color: #0f172a;      /* Fundo escuro */
+    border: 1px solid #334155;      /* Borda cinza */
+    color: white;                   /* Texto em branco */
+    padding: 10px;                  /* Espaçamento interno confortável para digitação */
+    border-radius: 6px;             /* Cantos arredondados */
+    font-family: inherit;           /* Herda as configurações de fonte definidas no container principal */
+    font-size: 0.95rem;             /* Tamanho padrão de leitura */
+    min-height: 80px;               /* Altura inicial mínima da caixa */
+    resize: vertical;               /* Permite ao usuário puxar a caixa apenas para baixo (eixo vertical) */
+    width: 100%;                    /* Faz a caixa ocupar 100% da largura interna disponível */
+    box-sizing: border-box;         /* Protege o tamanho interno somando paddings e bordas com segurança */
 }
 
+/* CONTAINER DOS BOTÕES DE CONFIRMAÇÃO DA EDIÇÃO */
 .edit-box-buttons {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
+    display: flex;                  /* Alinha os botões (Salvar e Cancelar) um ao lado do outro */
+    gap: 8px;                       /* Cria um espaçamento horizontal de 8 pixels entre os dois botões */
+    justify-content: flex-end;      /* Empurra os botões para a extremidade direita do contêiner */
 }
 
+/* BOTÃO DE SALVAR A EDIÇÃO */
 .btn-salvar-edit {
-    background-color: #38bdf8;
-    color: #0f172a;
-    border: none;
-    padding: 6px 14px;
-    border-radius: 4px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.15s;
+    background-color: #38bdf8;      /* Define a cor de fundo como azul celeste vivo (Sky 400) */
+    color: #0f172a;                 /* Força a cor da letra a ser azul escuro profundo para garantir alto contraste */
+    border: none;                   /* Remove a borda padrão que as tags <button> trazem do navegador */
+    padding: 6px 14px;              /* Define o espaçamento interno: 6px em cima/baixo e 14px nas laterais */
+    border-radius: 4px;             /* Deixa os cantos do botão levemente suavizados/arredondados */
+    font-weight: bold;              /* Aplica o texto da palavra "Salvar" em negrito forte */
+    cursor: pointer;                /* Transforma a seta do mouse na "mãozinha" indicadora de clique */
+    transition: background 0.15s;   /* Garante que a transição de cor do efeito hover aconteça de forma suave em 0.15s */
 }
 
+/* BOTÃO DE CANCELAR A EDIÇÃO */
 .btn-cancelar-edit {
-    background-color: #475569;
-    color: white;
-    border: none;
-    padding: 6px 14px;
-    border-radius: 4px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.15s;
+    background-color: #475569;      /* Define o fundo como um tom cinza-azulado discreto (Slate 600) */
+    color: white;                   /* Configura a cor do texto da palavra "Cancelar" para branco */
+    border: none;                   /* Remove a borda padrão do HTML */
+    padding: 6px 14px;              /* Aplica o mesmo espaçamento interno do botão de salvar para manter o equilíbrio visual */
+    border-radius: 4px;             /* Mantém o mesmo padrão de cantos levemente arredondados */
+    font-weight: bold;              /* Aplica o texto em negrito forte */
+    cursor: pointer;                /* Transforma a seta do mouse no cursor de clique */
+    transition: background 0.15s;   /* Cria o efeito suave de mudança de cor no hover */
 }
 
-.btn-salvar-edit:hover { background-color: #7dd3fc; }
-.btn-cancelar-edit:hover { background-color: #64748b; }
+/* EFEITOS VISUAIS AO PASSAR O MOUSE POR CIMA (HOVER) */
+.btn-salvar-edit:hover { 
+    background-color: #7dd3fc;      /* Altera o fundo para um azul celeste ainda mais claro e iluminado */
+}
+.btn-cancelar-edit:hover { 
+    background-color: #64748b;      /* Altera o fundo do botão cinza para um tom ligeiramente mais claro */
+}
 
+/* EMBLEMA DE INFORMAÇÕES ADICIONAIS DA VIAGEM (DURAÇÃO E INVESTIMENTO) */
 .post-details-badge {
-    background-color: #0f172a;
-    margin: 10px 15px 0 15px;
-    padding: 10px;
-    border-radius: 6px;
-    display: flex;
-    justify-content: space-around;
-    font-size: 0.85rem;
-    color: #cbd5e1;
+    background-color: #0f172a;      /* Fundo em tom azul escuro profundo para destacar o bloco dentro do card */
+    margin: 10px 15px 0 15px;       /* Define margens externas: 10px acima, 15px nas laterais e 0 na base */
+    padding: 10px;                  /* Adiciona um espaçamento interno para afastar os textos das bordas da pílula */
+    border-radius: 6px;             /* Deixa os cantos do contêiner arredondados */
+    display: flex;                  /* Organiza a Duração e o Investimento lado a lado em linha */
+    justify-content: space-around;  /* Distribui espaços idênticos isolando e separando os dois blocos de informação */
+    font-size: 0.85rem;             /* Reduz o tamanho da fonte para criar hierarquia visual com o texto da postagem */
+    color: #cbd5e1;                 /* Cor de fonte cinza claro amigável para leitura */
 }
 
+/* CONTÊINER DA GALERIA DE MÍDIAS (FOTOS E VÍDEOS) */
 .post-media-gallery {
     display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-top: 10px;
-    background-color: #0b0f19;
+    flex-direction: column;         /* Empilha os arquivos de imagem e vídeo um embaixo do outro na vertical */
+    gap: 4px;                       /* Cria uma linha divisória fina de 4 pixels de espaço entre as mídias */
+    margin-top: 10px;               /* Afasta a galeria 10px do bloco de informações superior */
+    background-color: #0b0f19;      /* Fundo preto absoluto (esconde vãos se as fotos tiverem proporções diferentes) */
 }
 
+/* CADA ARQUIVO DE IMAGEM OU VÍDEO INDIVIDUAL DA GALERIA */
 .post-media-item {
-    width: 100%;
-    max-height: 450px;
-    object-fit: cover;
-    display: block;
+    width: 100%;                    /* Obriga a mídia a preencher e se ajustar a 100% da largura útil do card */
+    max-height: 450px;              /* Impede que fotografias verticais excessivamente grandes quebrem a rolagem do feed */
+    object-fit: cover;              /* Corta as mídias nas bordas inteligentemente para preencher o bloco sem achatar */
+    display: block;                 /* Elimina espaços invisíveis de quebra de linha que elementos inline costumam causar */
 }
 
+
+/* CRITÉRIOS DA VIAGEM (DURAÇÃO E INVESTIMENTO) */
+.post-details-badge {
+    background-color: #0f172a;      /* Caixa de fundo escura */
+    margin: 10px 15px 0 15px;       /* Cria margens externas para não colar nas extremidades do card */
+    padding: 10px;                  /* Espaçamento interno */
+}
+
+/* CORPO INFERIOR DO CARD */
 .post-body {
-    padding: 15px;
+    padding: 15px;                  /* Espaçamento interno padrão para afastar os textos e inputs da borda do card */
 }
 
+/* LEGENDA / RELATO DO AUTOR */
 .post-caption {
-    margin-bottom: 15px;
-    line-height: 1.5;
+    margin-bottom: 15px;            /* Afasta a legenda em 15px da seção de comentários que vem abaixo */
+    line-height: 1.5;               /* Aumenta o espaçamento entre linhas do texto para melhorar a leitura do relato */
 }
 
+/* SEÇÃO QUE AGRUPA A LISTA DE COMENTÁRIOS */
 .post-comments-section {
-    border-top: 1px solid #334155;
-    padding-top: 10px;
-    margin-bottom: 15px;
-    max-height: 150px;
-    overflow-y: auto;
+    border-top: 1px solid #334155;  /* Cria uma linha divisória cinza sutil acima dos comentários */
+    padding-top: 10px;              /* Afasta os comentários 10px para baixo da linha divisória */
+    margin-bottom: 15px;            /* Afasta a lista de comentários em 15px do formulário de envio abaixo */
+    max-height: 150px;              /* Limita a altura máxima da caixa caso o post tenha muitos comentários */
+    overflow-y: auto;               /* CRUCIAL: Se os comentários passarem de 150px, ativa uma barra de rolagem vertical interna */
 }
 
+/* CADA COMENTÁRIO INDIVIDUAL DA LISTA */
 .comment-item {
-    font-size: 0.9rem;
-    margin-bottom: 6px;
-    color: #cbd5e1;
+    font-size: 0.9rem;              /* Fonte ligeiramente menor do que o texto do post para criar hierarquia visual */
+    margin-bottom: 6px;             /* Cria uma distância de 6px entre um comentário e outro */
+    color: #cbd5e1;                 /* Cor de texto cinza claro para ficar mais suave do que o branco puro */
 }
 
+/* FORMULÁRIO DE ENVIO DE COMENTÁRIO */
 .comment-form {
-    display: flex;
-    gap: 10px;
+    display: flex;                  /* Coloca a caixa de digitação e o botão de enviar lado a lado na mesma linha */
+    gap: 10px;                      /* Cria um espaço de 10px de separação entre o input e o botão */
 }
 
+/* CAIXA DE TEXTO (INPUT) DO COMENTÁRIO */
 .comment-form input {
-    flex: 1;
-    padding: 8px 12px;
-    border-radius: 6px;
-    border: 1px solid #334155;
-    background-color: #0f172a;
-    color: white;
+    flex: 1;                        /* CRUCIAL: Faz o input se esticar e ocupar todo o espaço restante disponível na horizontal */
+    padding: 8px 12px;              /* Espaçamento interno: 8px em cima/baixo e 12px nas laterais para o texto não colar nas bordas */
+    border-radius: 6px;             /* Arredonda os cantos da caixa de texto */
+    border: 1px solid #334155;      /* Borda fina num tom cinza-azulado idêntico ao resto do layout */
+    background-color: #0f172a;      /* Fundo escuro azul-profundo (combinando com o fundo do site) */
+    color: white;                   /* Garante que o texto digitado pelo usuário apareça na cor branca */
 }
 
+/* BOTÃO DE ENVIAR O COMENTÁRIO */
 .comment-form button {
-    background-color: #38bdf8;
-    color: #0f172a;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-weight: bold;
-    cursor: pointer;
+    background-color: #38bdf8;      /* Cor de fundo azul celeste vivo (Sky 400) */
+    color: #0f172a;                 /* Texto azul escuro profundo para dar um contraste perfeito em cima do azul claro */
+    border: none;                   /* Remove a borda padrão que os botões HTML trazem de fábrica */
+    padding: 8px 16px;              /* Engorda o botão internamente */
+    border-radius: 6px;             /* Arredonda os cantos combinando com o input ao lado */
+    font-weight: bold;              /* Deixa o texto "Enviar" em negrito bem marcado */
+    cursor: pointer;                /* Transforma a seta do mouse no ícone de "mãozinha" ao passar por cima */
 }

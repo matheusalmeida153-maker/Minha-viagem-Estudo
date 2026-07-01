@@ -1,80 +1,93 @@
-/* Configurações básicas e reset local */
+/* 1. CONTAINER PRINCIPAL DA NAVBAR */
 .navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 40px;
-    width: 100%;
-    box-sizing: border-box;
-    height: 70px;
-    background-color: #0f172a; /* Azul escuro moderno */
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    font-family: system-ui, -apple-system, sans-serif;
+  display: flex;                   /* Ativa o Flexbox para alinhar o Logo e os Links lado a lado */
+  justify-content: space-between;  /* Empurra o Logo para a extrema esquerda e os Links para a extrema direita */
+  align-items: center;             /* Alinha verticalmente todos os itens no centro da barra */
+  padding: 0 40px;                 /* Espaçamento interno: 0 nas laterais superiores/inferiores e 40px nas laterais */
+  width: 100%;                     /* Faz a barra ocupar toda a largura da tela */
+  box-sizing: border-box;          /* Garante que o padding de 40px não faça a barra passar de 100% de largura */
+  height: 70px;                    /* Fixa a altura da barra de navegação em 70 pixels */
+  background-color: #0f172a;       /* Cor de fundo azul-escuro profundo (Slate 900) */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* Cria uma sombra leve e elegante abaixo da barra */
+  position: sticky;                /* Faz a barra acompanhar a tela ao rolar a página */
+  top: 0;                          /* Fixa a barra exatamente no topo ao ativar o efeito sticky */
+  z-index: 1000;                   /* Garante que a barra fique sempre por cima de qualquer outro elemento do site */
+  font-family: system-ui, -apple-system, sans-serif; /* Usa a fonte padrão do sistema operacional do usuário */
+}
+
+/* 2. ESTILIZAÇÃO DO LINK DO LOGO (O componente <Link> vira uma tag <a> no HTML) */
+.navbar-logo a {
+  color: #ffffff;                  /* Define o texto e o logo como branco */
+  font-size: 1.4rem;               /* Tamanho da fonte destacado */
+  font-weight: 700;                /* Deixa o texto em negrito bem marcado */
+  text-decoration: none;           /* Remove o sublinhado padrão de links */
+  letter-spacing: -0.5px;          /* Junta levemente as letras para um visual mais moderno */
+  display: flex;                   /* Ativa Flexbox interno para o logo */
+  align-items: center;             /* Alinha a imagem do logo verticalmente com o texto */
+  gap: 10px;                       /* Espaço de 10 pixels entre a imagem e o texto "MY TRAVEL" */
+}
+
+/* 3. IMAGEM DO LOGO */
+.logo-img {
+  width: 48px;                     /* Define a largura da imagem */
+  height: 48px;                    /* Define a altura da imagem (quadrada) */
+  object-fit: contain;             /* Garante que a imagem não distorça, adaptando-se ao tamanho fixado */
+}
+
+/* 4. CONTAINER DOS LINKS DE NAVEGAÇÃO */
+.navbar-links {
+  display: flex;                   /* Alinha os links (Feed, Dashboard, Nova Postagem) em linha */
+  align-items: center;             /* Alinha todos eles verticalmente no centro */
+  gap: 30px;                       /* Cria um espaçamento de 30 pixels entre cada link */
+}
+
+/* 5. LINKS PREDETERMINADOS (Feed e Dashboard) */
+.nav-item {
+  color: #94a3b8;                  /* Cor de texto cinza-azulado discreto (Slate 400) */
+  text-decoration: none;           /* Remove o sublinhado padrão de links */
+  font-size: 0.95rem;              /* Tamanho de fonte padrão para leitura */
+  font-weight: 500;                /* Negrito médio */
+  transition: color 0.2s ease, transform 0.2s ease; /* Cria uma transição suave de 0.2s nas animações */
+}
+
+/* Efeito ao passar o mouse nos links padrão */
+.nav-item:hover {
+  color: #38bdf8;                  /* Muda a cor do texto para um azul claro vivo (Sky 400) */
+}
+
+/* 6. LINK ESTILIZADO COMO BOTÃO (Nova Postagem) */
+.btn-login {
+  background-color: #38bdf8;       /* Fundo azul claro vivo */
+  color: #0f172a !important;       /* Força o texto a ser azul-escuro, ignorando a regra do .nav-item */
+  padding: 8px 18px;               /* Espaçamento interno do botão (engorda o botão) */
+  border-radius: 6px;              /* Arredonda os cantos do botão */
+  font-weight: 600;                /* Texto em negrito semi-forte */
+  transition: background-color 0.2s ease, transform 0.1s ease !important; /* Transição curta para cliques e foco */
+}
+
+/* Efeito ao passar o mouse no botão */
+.btn-login:hover {
+  background-color: #7dd3fc;       /* Deixa o fundo azul ainda mais claro */
+  transform: translateY(-1px);     /* Move o botão levemente 1 pixel para cima, dando efeito de flutuação */
+}
+
+/* Efeito no momento exato do clique no botão */
+.btn-login:active {
+  transform: translateY(0);        /* Faz o botão voltar à posição normal, simulando um clique mecânico */
+}
+
+/* 7. RESPONSIVIDADE (Regras exclusivas para telas de celulares com até 600px de largura) */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 20px;               /* Reduz o espaçamento lateral da barra para sobrar mais espaço na tela */
   }
-  
-  /* Estilização da Logo */
-  .navbar-logo a {
-    color: #ffffff;
-    font-size: 1.4rem;
-    font-weight: 700;
-    text-decoration: none;
-    letter-spacing: -0.5px;
-  }
-  
-  /* Grupo de links */
   .navbar-links {
-    display: flex;
-    align-items: center;
-    gap: 30px;
+    gap: 15px;                     /* Diminui a distância entre os links pela metade para não esmagar a tela */
   }
-  
-  /* Links padrão */
   .nav-item {
-    color: #94a3b8; /* Cinza claro azulado */
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: color 0.2s ease, transform 0.2s ease;
+    font-size: 0.85rem;            /* Diminui levemente o tamanho das letras */
   }
-  
-  .nav-item:hover {
-    color: #38bdf8; /* Azul brilhante no hover */
-  }
-  
-  /* Botão de Login (Destaque) */
   .btn-login {
-    background-color: #38bdf8;
-    color: #0f172a !important;
-    padding: 8px 18px;
-    border-radius: 6px;
-    font-weight: 600;
-    transition: background-color 0.2s ease, transform 0.1s ease !important;
+    padding: 6px 12px;             /* Encolhe o tamanho do botão para caber em telas menores */
   }
-  
-  .btn-login:hover {
-    background-color: #7dd3fc;
-    transform: translateY(-1px);
-  }
-  
-  .btn-login:active {
-    transform: translateY(0);
-  }
-  
-  @media (max-width: 600px) {
-    .navbar {
-      padding: 0 20px;
-    }
-    .navbar-links {
-      gap: 15px;
-    }
-    .nav-item {
-      font-size: 0.85rem;
-    }
-    .btn-login {
-      padding: 6px 12px;
-    }
-  }
-  
+}
