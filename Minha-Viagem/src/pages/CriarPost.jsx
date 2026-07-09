@@ -59,7 +59,7 @@ function CriarPost() {
         // Monta o objeto final com os dados limpos que o backend espera receber.
         const dadosPost = {
             autor: usuario || "Viajante Anônimo", // Usa o nome vindo do Contexto Global, ou um texto padrão
-            origem: origin,
+            origem: origem,
             destino: destino,
             // Limpa formatações de moeda (R$, espaços) usando Regex e converte a vírgula em ponto para virar um número válido (float)
             valorGasto: valorGasto ? parseFloat(valorGasto.replace(/[^\d,.-]/g, '').replace(',', '.')) || null : null,
